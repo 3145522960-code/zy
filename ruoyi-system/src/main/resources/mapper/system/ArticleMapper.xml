@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.ArticleMapper">
+
+    <resultMap type="Article" id="ArticleResult">
+        <result property="id"    column="id"    />
+        <result property="categoryId"    column="category_id"    />
+        <result property="title"    column="title"    />
+        <result property="content"    column="content"    />
+        <result property="imageUrl"    column="image_url"    />
+        <result property="videoUrl"    column="video_url"    />
+        <result property="authorId"    column="author_id"    />
+        <result property="likeCount"    column="like_count"    />
+        <result property="favoriteCount"    column="favorite_count"    />
+        <result property="publishDate"    column="publish_date"    />
+        <result property="views"    column="views"    />
+    </resultMap>
+
+    <sql id="selectArticleVo">
+        select id, category_id, title, content, image_url, video_url, author_id, like_count, favorite_count, publish_date, views from Article
+    </sql>
+
+    <select id="selectArticleList" parameterType="Article" resultMap="ArticleResult">
+        <include refid="selectArticleVo"/>
+        <where>
+            <if test="categoryId != null "> and category_id = #{categoryId}</if>
+            <if test="title != null  and title != ''"> and title = #{title}</if>
+            <if test="content != null  and content != ''"> and content = #{content}</if>
+            <if test="imageUrl != null  and imageUrl != ''"> and image_url = #{imageUrl}</if>
+            <if test="videoUrl != null  and videoUrl != ''"> and video_url = #{videoUrl}</if>
+            <if test="authorId != null "> and author_id = #{authorId}</if>
+            <if test="likeCount != null "> and like_count = #{likeCount}</if>
+            <if test="favoriteCount != null "> and favorite_count = #{favoriteCount}</if>
+            <if test="publishDate != null "> and publish_date = #{publishDate}</if>
+            <if test="views != null "> and views = #{views}</if>
+        </where>
+    </select>
+
+    <select id="selectArticleById" parameterType="Integer" resultMap="ArticleResult">
+        <include refid="selectArticleVo"/>
+        where id = #{id}
+    </select>
+    <select id="getArticleListByCategoryId" resultType="com.ruoyi.system.domain.Article">
+        <include refid="selectArticleVo"/>
+        where category_id = #{categoryId}
+        ORDER BY RAND()
+        LIMIT 3
+    </select>
+    <select id="getArticleListByCategoryIdByFour" resultType="com.ruoyi.system.domain.Article">
+        <include refid="selectArticleVo"/>
+        where category_id = #{categoryId}
+        ORDER BY RAND()
+        LIMIT 4
+    </select>
+    <select id="listByCategoryIdByall" resultType="com.ruoyi.system.domain.Article">
+        <include refid="selectArticleVo"/>
+        where category_id = #{articleCategoryId}
+    </select>
+    <select id="listByTitle" resultType="com.ruoyi.system.domain.Article">
+        <include refid="selectArticleVo"/>
+        <where>
+            <if test="title != null and title != ''">
+                title like CONCAT('%', #{title}, '%')
+            </if>
+        </where>
+    </select>
+    <select id="listByCategoryIdByFood" resultType="com.ruoyi.system.domain.Article">
+        <include refid="selectArticleVo"/>
+
+        where category_id = #{categoryId}
+        ORDER BY RAND()
+        LIMIT 9
+    </select>
+
+    <insert id="insertArticle" parameterType="Article" useGeneratedKeys="true" keyProperty="id">
+        insert into Article
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="categoryId != null">category_id,</if>
+            <if test="title != null and title != ''">title,</if>
+            <if test="content != null">content,</if>
+            <if test="imageUrl != null">image_url,</if>
+            <if test="videoUrl != null">video_url,</if>
+            <if test="authorId != null">author_id,</if>
+            <if test="likeCount != null">like_count,</if>
+            <if test="favoriteCount != null">favorite_count,</if>
+            <if test="publishDate != null">publish_date,</if>
+            <if test="views != null">views,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="categoryId != null">#{categoryId},</if>
+            <if test="title != null and title != ''">#{title},</if>
+            <if test="content != null">#{content},</if>
+            <if test="imageUrl != null">#{imageUrl},</if>
+            <if test="videoUrl != null">#{videoUrl},</if>
+            <if test="authorId != null">#{authorId},</if>
+            <if test="likeCount != null">#{likeCount},</if>
+            <if test="favoriteCount != null">#{favoriteCount},</if>
+            <if test="publishDate != null">#{publishDate},</if>
+            <if test="views != null">#{views},</if>
+         </trim>
+    </insert>
+
+    <update id="updateArticle" parameterType="Article">
+        update Article
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="categoryId != null">category_id = #{categoryId},</if>
+            <if test="title != null and title != ''">title = #{title},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="imageUrl != null">image_url = #{imageUrl},</if>
+            <if test="videoUrl != null">video_url = #{videoUrl},</if>
+            <if test="authorId != null">author_id = #{authorId},</if>
+            <if test="likeCount != null">like_count = #{likeCount},</if>
+            <if test="favoriteCount != null">favorite_count = #{favoriteCount},</if>
+            <if test="publishDate != null">publish_date = #{publishDate},</if>
+            <if test="views != null">views = #{views},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteArticleById" parameterType="Integer">
+        delete from Article where id = #{id}
+    </delete>
+
+    <delete id="deleteArticleByIds" parameterType="String">
+        delete from Article where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

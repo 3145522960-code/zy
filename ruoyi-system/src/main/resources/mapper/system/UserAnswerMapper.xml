@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.UserAnswerMapper">
+    
+    <resultMap type="UserAnswer" id="UserAnswerResult">
+        <result property="id"    column="id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="questionId"    column="question_id"    />
+        <result property="answer"    column="answer"    />
+    </resultMap>
+
+    <sql id="selectUserAnswerVo">
+        select id, user_id, question_id, answer from User_Answer
+    </sql>
+
+    <select id="selectUserAnswerList" parameterType="UserAnswer" resultMap="UserAnswerResult">
+        <include refid="selectUserAnswerVo"/>
+        <where>  
+            <if test="userId != null "> and user_id = #{userId}</if>
+            <if test="questionId != null "> and question_id = #{questionId}</if>
+            <if test="answer != null  and answer != ''"> and answer = #{answer}</if>
+        </where>
+    </select>
+    
+    <select id="selectUserAnswerById" parameterType="Integer" resultMap="UserAnswerResult">
+        <include refid="selectUserAnswerVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertUserAnswer" parameterType="UserAnswer" useGeneratedKeys="true" keyProperty="id">
+        insert into User_Answer
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="questionId != null">question_id,</if>
+            <if test="answer != null">answer,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="questionId != null">#{questionId},</if>
+            <if test="answer != null">#{answer},</if>
+         </trim>
+    </insert>
+
+    <update id="updateUserAnswer" parameterType="UserAnswer">
+        update User_Answer
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="questionId != null">question_id = #{questionId},</if>
+            <if test="answer != null">answer = #{answer},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteUserAnswerById" parameterType="Integer">
+        delete from User_Answer where id = #{id}
+    </delete>
+
+    <delete id="deleteUserAnswerByIds" parameterType="String">
+        delete from User_Answer where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

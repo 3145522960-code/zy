@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.ArticleLikeMapper">
+
+    <resultMap type="ArticleLike" id="ArticleLikeResult">
+        <result property="id"    column="id"    />
+        <result property="articleId"    column="article_id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="likeDate"    column="like_date"    />
+    </resultMap>
+
+    <sql id="selectArticleLikeVo">
+        select id, article_id, user_id, like_date from Article_Like
+    </sql>
+
+    <select id="selectArticleLikeList" parameterType="ArticleLike" resultMap="ArticleLikeResult">
+        <include refid="selectArticleLikeVo"/>
+        <where>
+            <if test="articleId != null "> and article_id = #{articleId}</if>
+            <if test="userId != null "> and user_id = #{userId}</if>
+            <if test="likeDate != null "> and like_date = #{likeDate}</if>
+        </where>
+    </select>
+
+    <select id="selectArticleLikeById" parameterType="Integer" resultMap="ArticleLikeResult">
+        <include refid="selectArticleLikeVo"/>
+        where id = #{id}
+    </select>
+    <select id="selectArticleLikeByArticleId" resultType="com.ruoyi.system.domain.ArticleLike">
+        <include refid="selectArticleLikeVo"/>
+        where article_id = #{articleId}
+    </select>
+    <select id="selectArticleIdList" resultType="java.lang.String">
+        select article_id from Article_Like where user_id = #{userId}
+
+    </select>
+
+    <insert id="insertArticleLike" parameterType="ArticleLike" useGeneratedKeys="true" keyProperty="id">
+        insert into Article_Like
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="articleId != null">article_id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="likeDate != null">like_date,</if>
+            <if test="isLike != null">is_like,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="articleId != null">#{articleId},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="likeDate != null">#{likeDate},</if>
+            <if test="isLike != null">#{isLike},</if>
+         </trim>
+    </insert>
+
+    <update id="updateArticleLike" parameterType="ArticleLike">
+        update Article_Like
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="articleId != null">article_id = #{articleId},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="likeDate != null">like_date = #{likeDate},</if>
+            <if test="isLike != null">is_like = #{isLike},</if>
+        </trim>
+        where id = #{id}
+    </update>
+    <update id="updateArticleLikeByArticleId">
+        update Article_Like
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="articleId != null">article_id = #{articleId},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="likeDate != null">like_date = #{likeDate},</if>
+            <if test="isLike != null">is_like = #{isLike},</if>
+        </trim>
+        where article_id = #{articleId}
+    </update>
+
+    <delete id="deleteArticleLikeById" parameterType="Integer">
+        delete from Article_Like where id = #{id}
+    </delete>
+
+    <delete id="deleteArticleLikeByIds" parameterType="String">
+        delete from Article_Like where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

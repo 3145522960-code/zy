@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.SymptomDiagnosisMapper">
+    
+    <resultMap type="SymptomDiagnosis" id="SymptomDiagnosisResult">
+        <result property="id"    column="id"    />
+        <result property="name"    column="name"    />
+        <result property="description"    column="description"    />
+        <result property="causeAnalysis"    column="cause_analysis"    />
+        <result property="recommendation"    column="recommendation"    />
+    </resultMap>
+
+    <sql id="selectSymptomDiagnosisVo">
+        select id, name, description, cause_analysis, recommendation from Symptom_Diagnosis
+    </sql>
+
+    <select id="selectSymptomDiagnosisList" parameterType="SymptomDiagnosis" resultMap="SymptomDiagnosisResult">
+        <include refid="selectSymptomDiagnosisVo"/>
+        <where>  
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="description != null  and description != ''"> and description = #{description}</if>
+            <if test="causeAnalysis != null  and causeAnalysis != ''"> and cause_analysis = #{causeAnalysis}</if>
+            <if test="recommendation != null  and recommendation != ''"> and recommendation = #{recommendation}</if>
+        </where>
+    </select>
+    
+    <select id="selectSymptomDiagnosisById" parameterType="Integer" resultMap="SymptomDiagnosisResult">
+        <include refid="selectSymptomDiagnosisVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertSymptomDiagnosis" parameterType="SymptomDiagnosis" useGeneratedKeys="true" keyProperty="id">
+        insert into Symptom_Diagnosis
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="name != null and name != ''">name,</if>
+            <if test="description != null">description,</if>
+            <if test="causeAnalysis != null">cause_analysis,</if>
+            <if test="recommendation != null">recommendation,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="name != null and name != ''">#{name},</if>
+            <if test="description != null">#{description},</if>
+            <if test="causeAnalysis != null">#{causeAnalysis},</if>
+            <if test="recommendation != null">#{recommendation},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSymptomDiagnosis" parameterType="SymptomDiagnosis">
+        update Symptom_Diagnosis
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="causeAnalysis != null">cause_analysis = #{causeAnalysis},</if>
+            <if test="recommendation != null">recommendation = #{recommendation},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSymptomDiagnosisById" parameterType="Integer">
+        delete from Symptom_Diagnosis where id = #{id}
+    </delete>
+
+    <delete id="deleteSymptomDiagnosisByIds" parameterType="String">
+        delete from Symptom_Diagnosis where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

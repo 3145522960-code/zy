@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.ConstitutionEvaluationMapper">
+
+    <resultMap type="ConstitutionEvaluation" id="ConstitutionEvaluationResult">
+        <result property="id"    column="id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="evaluationDate"    column="evaluation_date"    />
+        <result property="result"    column="result"    />
+        <result property="recommendation"    column="recommendation"    />
+    </resultMap>
+
+    <sql id="selectConstitutionEvaluationVo">
+        select id, user_id, evaluation_date, `result`, recommendation ,
+               description,exercise_suggestion,lifestyle_suggestion,diet_suggestion
+        from Constitution_Evaluation
+    </sql>
+
+    <select id="selectConstitutionEvaluationList" parameterType="ConstitutionEvaluation" resultMap="ConstitutionEvaluationResult">
+        <include refid="selectConstitutionEvaluationVo"/>
+        <where>
+            <if test="userId != null "> and user_id = #{userId}</if>
+            <if test="evaluationDate != null "> and evaluation_date = #{evaluationDate}</if>
+            <if test="result != null  and result != ''"> and result = #{result}</if>
+            <if test="recommendation != null  and recommendation != ''"> and recommendation = #{recommendation}</if>
+        </where>
+    </select>
+
+    <select id="selectConstitutionEvaluationById" parameterType="Integer" resultMap="ConstitutionEvaluationResult">
+        <include refid="selectConstitutionEvaluationVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertConstitutionEvaluation" parameterType="ConstitutionEvaluation" useGeneratedKeys="true" keyProperty="id">
+        insert into Constitution_Evaluation
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="evaluationDate != null">evaluation_date,</if>
+            <if test="result != null and result != ''">`result`,</if>
+            <if test="recommendation != null">recommendation,</if>
+            <if test="description != null">description,</if>
+            <if test="dietSuggestion != null">diet_suggestion,</if>
+            <if test="exerciseSuggestion != null">exercise_suggestion,</if>
+            <if test="lifestyleSuggestion != null">lifestyle_suggestion,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="evaluationDate != null">#{evaluationDate},</if>
+            <if test="result != null and result != ''">#{result},</if>
+            <if test="recommendation != null">#{recommendation},</if>
+            <if test="description != null">#{description},</if>
+            <if test="dietSuggestion != null">#{dietSuggestion},</if>
+            <if test="exerciseSuggestion != null">#{exerciseSuggestion},</if>
+            <if test="lifestyleSuggestion != null">#{lifestyleSuggestion},</if>
+         </trim>
+    </insert>
+
+    <update id="updateConstitutionEvaluation" parameterType="ConstitutionEvaluation">
+        update Constitution_Evaluation
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="evaluationDate != null">evaluation_date = #{evaluationDate},</if>
+            <if test="result != null and result != ''">`result` = #{result},</if>
+            <if test="recommendation != null">recommendation = #{recommendation},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="dietSuggestion != null">diet_suggestion = #{dietSuggestion},</if>
+            <if test="exerciseSuggestion != null">exercise_suggestion = #{exerciseSuggestion},</if>
+            <if test="lifestyleSuggestion != null">lifestyle_suggestion = #{lifestyleSuggestion},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteConstitutionEvaluationById" parameterType="Integer">
+        delete from Constitution_Evaluation where id = #{id}
+    </delete>
+
+    <delete id="deleteConstitutionEvaluationByIds" parameterType="String">
+        delete from Constitution_Evaluation where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

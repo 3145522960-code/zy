@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.HealthCheckinMapper">
+
+    <resultMap type="HealthCheckin" id="HealthCheckinResult">
+        <result property="id"    column="id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="checkinDate"    column="checkin_date"    />
+        <result property="goalType"    column="goal_type"    />
+        <result property="duration"    column="duration"    />
+        <result property="mood"    column="mood"    />
+        <result property="remarks"    column="remarks"    />
+    </resultMap>
+
+    <sql id="selectHealthCheckinVo">
+        select id, user_id, checkin_date, goal_type, duration, mood, remarks from Health_CheckIn
+    </sql>
+
+    <select id="selectHealthCheckinList" parameterType="HealthCheckin" resultMap="HealthCheckinResult">
+        <include refid="selectHealthCheckinVo"/>
+        <where>
+            <if test="userId != null "> and user_id = #{userId}</if>
+            <if test="checkinDate != null "> and checkin_date = #{checkinDate}</if>
+            <if test="goalType != null  and goalType != ''"> and goal_type = #{goalType}</if>
+            <if test="duration != null "> and duration = #{duration}</if>
+            <if test="mood != null  and mood != ''"> and mood = #{mood}</if>
+            <if test="remarks != null  and remarks != ''"> and remarks = #{remarks}</if>
+        </where>
+    </select>
+
+    <select id="selectHealthCheckinById" parameterType="Integer" resultMap="HealthCheckinResult">
+        <include refid="selectHealthCheckinVo"/>
+        where id = #{id}
+    </select>
+    <select id="selectInfoByDate" resultType="com.ruoyi.system.domain.HealthCheckin">
+        <include refid="selectHealthCheckinVo"/>
+        where checkin_date = #{date}
+
+    </select>
+    <select id="searchDateInfo" resultType="com.ruoyi.system.domain.HealthCheckin">
+        <include refid="selectHealthCheckinVo"/>
+        where user_id=#{userId} and  checkin_date = #{date}
+    </select>
+
+
+    <insert id="insertHealthCheckin" parameterType="HealthCheckin" useGeneratedKeys="true" keyProperty="id">
+        insert into Health_CheckIn
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="checkinDate != null">checkin_date,</if>
+            <if test="goalType != null and goalType != ''">goal_type,</if>
+            <if test="duration != null">duration,</if>
+            <if test="mood != null">mood,</if>
+            <if test="remarks != null">remarks,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="checkinDate != null">#{checkinDate},</if>
+            <if test="goalType != null and goalType != ''">#{goalType},</if>
+            <if test="duration != null">#{duration},</if>
+            <if test="mood != null">#{mood},</if>
+            <if test="remarks != null">#{remarks},</if>
+         </trim>
+    </insert>
+
+    <update id="updateHealthCheckin" parameterType="HealthCheckin">
+        update Health_CheckIn
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="checkinDate != null">checkin_date = #{checkinDate},</if>
+            <if test="goalType != null and goalType != ''">goal_type = #{goalType},</if>
+            <if test="duration != null">duration = #{duration},</if>
+            <if test="mood != null">mood = #{mood},</if>
+            <if test="remarks != null">remarks = #{remarks},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteHealthCheckinById" parameterType="Integer">
+        delete from Health_CheckIn where id = #{id}
+    </delete>
+
+    <delete id="deleteHealthCheckinByIds" parameterType="String">
+        delete from Health_CheckIn where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

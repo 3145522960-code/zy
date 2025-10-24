@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.SelfDiagnosisMapper">
+    
+    <resultMap type="SelfDiagnosis" id="SelfDiagnosisResult">
+        <result property="id"    column="id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="symptomId"    column="symptom_id"    />
+        <result property="inputData"    column="input_data"    />
+        <result property="diagnosisDate"    column="diagnosis_date"    />
+        <result property="recommendedPrescriptionId"    column="recommended_prescription_id"    />
+    </resultMap>
+
+    <sql id="selectSelfDiagnosisVo">
+        select id, user_id, symptom_id, input_data, diagnosis_date, recommended_prescription_id from Self_Diagnosis
+    </sql>
+
+    <select id="selectSelfDiagnosisList" parameterType="SelfDiagnosis" resultMap="SelfDiagnosisResult">
+        <include refid="selectSelfDiagnosisVo"/>
+        <where>  
+            <if test="userId != null "> and user_id = #{userId}</if>
+            <if test="symptomId != null "> and symptom_id = #{symptomId}</if>
+            <if test="inputData != null  and inputData != ''"> and input_data = #{inputData}</if>
+            <if test="diagnosisDate != null "> and diagnosis_date = #{diagnosisDate}</if>
+            <if test="recommendedPrescriptionId != null "> and recommended_prescription_id = #{recommendedPrescriptionId}</if>
+        </where>
+    </select>
+    
+    <select id="selectSelfDiagnosisById" parameterType="Integer" resultMap="SelfDiagnosisResult">
+        <include refid="selectSelfDiagnosisVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertSelfDiagnosis" parameterType="SelfDiagnosis" useGeneratedKeys="true" keyProperty="id">
+        insert into Self_Diagnosis
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="symptomId != null">symptom_id,</if>
+            <if test="inputData != null">input_data,</if>
+            <if test="diagnosisDate != null">diagnosis_date,</if>
+            <if test="recommendedPrescriptionId != null">recommended_prescription_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="symptomId != null">#{symptomId},</if>
+            <if test="inputData != null">#{inputData},</if>
+            <if test="diagnosisDate != null">#{diagnosisDate},</if>
+            <if test="recommendedPrescriptionId != null">#{recommendedPrescriptionId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSelfDiagnosis" parameterType="SelfDiagnosis">
+        update Self_Diagnosis
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="symptomId != null">symptom_id = #{symptomId},</if>
+            <if test="inputData != null">input_data = #{inputData},</if>
+            <if test="diagnosisDate != null">diagnosis_date = #{diagnosisDate},</if>
+            <if test="recommendedPrescriptionId != null">recommended_prescription_id = #{recommendedPrescriptionId},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSelfDiagnosisById" parameterType="Integer">
+        delete from Self_Diagnosis where id = #{id}
+    </delete>
+
+    <delete id="deleteSelfDiagnosisByIds" parameterType="String">
+        delete from Self_Diagnosis where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.EvaluationQuestionMapper">
+    
+    <resultMap type="EvaluationQuestion" id="EvaluationQuestionResult">
+        <result property="id"    column="id"    />
+        <result property="questionText"    column="question_text"    />
+        <result property="options"    column="options"    />
+    </resultMap>
+
+    <sql id="selectEvaluationQuestionVo">
+        select id, question_text, options from Evaluation_Question
+    </sql>
+
+    <select id="selectEvaluationQuestionList" parameterType="EvaluationQuestion" resultMap="EvaluationQuestionResult">
+        <include refid="selectEvaluationQuestionVo"/>
+        <where>  
+            <if test="questionText != null  and questionText != ''"> and question_text = #{questionText}</if>
+            <if test="options != null  and options != ''"> and options = #{options}</if>
+        </where>
+    </select>
+    
+    <select id="selectEvaluationQuestionById" parameterType="Integer" resultMap="EvaluationQuestionResult">
+        <include refid="selectEvaluationQuestionVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertEvaluationQuestion" parameterType="EvaluationQuestion" useGeneratedKeys="true" keyProperty="id">
+        insert into Evaluation_Question
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="questionText != null and questionText != ''">question_text,</if>
+            <if test="options != null">options,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="questionText != null and questionText != ''">#{questionText},</if>
+            <if test="options != null">#{options},</if>
+         </trim>
+    </insert>
+
+    <update id="updateEvaluationQuestion" parameterType="EvaluationQuestion">
+        update Evaluation_Question
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="questionText != null and questionText != ''">question_text = #{questionText},</if>
+            <if test="options != null">options = #{options},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteEvaluationQuestionById" parameterType="Integer">
+        delete from Evaluation_Question where id = #{id}
+    </delete>
+
+    <delete id="deleteEvaluationQuestionByIds" parameterType="String">
+        delete from Evaluation_Question where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

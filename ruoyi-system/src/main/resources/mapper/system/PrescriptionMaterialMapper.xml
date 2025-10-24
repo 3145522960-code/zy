@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.PrescriptionMaterialMapper">
+    
+    <resultMap type="PrescriptionMaterial" id="PrescriptionMaterialResult">
+        <result property="id"    column="id"    />
+        <result property="prescriptionId"    column="prescription_id"    />
+        <result property="materialId"    column="material_id"    />
+        <result property="quantity"    column="quantity"    />
+    </resultMap>
+
+    <sql id="selectPrescriptionMaterialVo">
+        select id, prescription_id, material_id, quantity from Prescription_Material
+    </sql>
+
+    <select id="selectPrescriptionMaterialList" parameterType="PrescriptionMaterial" resultMap="PrescriptionMaterialResult">
+        <include refid="selectPrescriptionMaterialVo"/>
+        <where>  
+            <if test="prescriptionId != null "> and prescription_id = #{prescriptionId}</if>
+            <if test="materialId != null "> and material_id = #{materialId}</if>
+            <if test="quantity != null  and quantity != ''"> and quantity = #{quantity}</if>
+        </where>
+    </select>
+    
+    <select id="selectPrescriptionMaterialById" parameterType="Integer" resultMap="PrescriptionMaterialResult">
+        <include refid="selectPrescriptionMaterialVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertPrescriptionMaterial" parameterType="PrescriptionMaterial" useGeneratedKeys="true" keyProperty="id">
+        insert into Prescription_Material
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="prescriptionId != null">prescription_id,</if>
+            <if test="materialId != null">material_id,</if>
+            <if test="quantity != null">quantity,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="prescriptionId != null">#{prescriptionId},</if>
+            <if test="materialId != null">#{materialId},</if>
+            <if test="quantity != null">#{quantity},</if>
+         </trim>
+    </insert>
+
+    <update id="updatePrescriptionMaterial" parameterType="PrescriptionMaterial">
+        update Prescription_Material
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="prescriptionId != null">prescription_id = #{prescriptionId},</if>
+            <if test="materialId != null">material_id = #{materialId},</if>
+            <if test="quantity != null">quantity = #{quantity},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deletePrescriptionMaterialById" parameterType="Integer">
+        delete from Prescription_Material where id = #{id}
+    </delete>
+
+    <delete id="deletePrescriptionMaterialByIds" parameterType="String">
+        delete from Prescription_Material where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.SymptomHerbMapper">
+
+    <resultMap type="SymptomHerb" id="SymptomHerbResult">
+        <result property="id"    column="id"    />
+        <result property="symptomId"    column="symptom_id"    />
+        <result property="herbId"    column="herb_id"    />
+    </resultMap>
+
+    <sql id="selectSymptomHerbVo">
+        select id, symptom_id, herb_id from symptom_herb
+    </sql>
+
+    <select id="selectSymptomHerbList" parameterType="SymptomHerb" resultMap="SymptomHerbResult">
+        <include refid="selectSymptomHerbVo"/>
+        <where>
+            <if test="symptomId != null "> and symptom_id = #{symptomId}</if>
+            <if test="herbId != null "> and herb_id = #{herbId}</if>
+        </where>
+    </select>
+
+    <select id="selectSymptomHerbById" parameterType="Long" resultMap="SymptomHerbResult">
+        <include refid="selectSymptomHerbVo"/>
+        where id = #{id}
+    </select>
+    <select id="listSymptom" resultType="com.ruoyi.system.domain.Symptom">
+        select id,name,image_url,description,cause,precautions,created_at
+        from symptom
+    </select>
+    <select id="selectListBySymptomId" resultType="java.lang.Long">
+        select herb_id from symptom_herb where symptom_id = #{symptomId}
+    </select>
+
+    <insert id="insertSymptomHerb" parameterType="SymptomHerb">
+        insert into symptom_herb
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="symptomId != null">symptom_id,</if>
+            <if test="herbId != null">herb_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="symptomId != null">#{symptomId},</if>
+            <if test="herbId != null">#{herbId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSymptomHerb" parameterType="SymptomHerb">
+        update symptom_herb
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="symptomId != null">symptom_id = #{symptomId},</if>
+            <if test="herbId != null">herb_id = #{herbId},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSymptomHerbById" parameterType="Long">
+        delete from symptom_herb where id = #{id}
+    </delete>
+
+    <delete id="deleteSymptomHerbByIds" parameterType="String">
+        delete from symptom_herb where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

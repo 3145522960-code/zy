@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BrowsingHistoryMapper">
+
+    <resultMap type="BrowsingHistory" id="BrowsingHistoryResult">
+        <result property="id"    column="id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="articleId"    column="article_id"    />
+        <result property="browseDate"    column="browse_date"    />
+    </resultMap>
+
+    <sql id="selectBrowsingHistoryVo">
+        select id, user_id, article_id, browse_date from Browsing_History
+    </sql>
+
+    <select id="selectBrowsingHistoryList" parameterType="BrowsingHistory" resultMap="BrowsingHistoryResult">
+        <include refid="selectBrowsingHistoryVo"/>
+        <where>
+            <if test="userId != null "> and user_id = #{userId}</if>
+            <if test="articleId != null "> and article_id = #{articleId}</if>
+            <if test="browseDate != null "> and browse_date = #{browseDate}</if>
+        </where>
+    </select>
+
+    <select id="selectBrowsingHistoryById" parameterType="Integer" resultMap="BrowsingHistoryResult">
+        <include refid="selectBrowsingHistoryVo"/>
+        where id = #{id}
+    </select>
+    <select id="selectArticleIdByUserId" resultType="java.lang.Integer">
+        select article_id from Browsing_History
+        where user_id = #{userId}
+    </select>
+
+    <insert id="insertBrowsingHistory" parameterType="BrowsingHistory" useGeneratedKeys="true" keyProperty="id">
+        insert into Browsing_History
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="articleId != null">article_id,</if>
+            <if test="browseDate != null">browse_date,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="articleId != null">#{articleId},</if>
+            <if test="browseDate != null">#{browseDate},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBrowsingHistory" parameterType="BrowsingHistory">
+        update Browsing_History
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="articleId != null">article_id = #{articleId},</if>
+            <if test="browseDate != null">browse_date = #{browseDate},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteBrowsingHistoryById" parameterType="Integer">
+        delete from Browsing_History where id = #{id}
+    </delete>
+
+    <delete id="deleteBrowsingHistoryByIds" parameterType="String">
+        delete from Browsing_History where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,100 @@
+package com.ruoyi.system.service.impl;
+
+import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import com.ruoyi.system.mapper.MessageMapper;
+import com.ruoyi.system.domain.Message;
+import com.ruoyi.system.service.IMessageService;
+
+/**
+ * 留言Service业务层处理
+ *
+ * @author ruoyi
+ * @date 2024-11-22
+ */
+@Service
+public class MessageServiceImpl implements IMessageService
+{
+    @Autowired
+    private MessageMapper messageMapper;
+
+    /**
+     * 查询留言
+     *
+     * @param id 留言主键
+     * @return 留言
+     */
+    @Override
+    public Message selectMessageById(Long id)
+    {
+        return messageMapper.selectMessageById(id);
+    }
+
+    /**
+     * 查询留言列表
+     *
+     * @param message 留言
+     * @return 留言
+     */
+    @Override
+    public List<Message> selectMessageList(Message message)
+    {
+        return messageMapper.selectMessageList(message);
+    }
+
+    /**
+     * 新增留言
+     *
+     * @param message 留言
+     * @return 结果
+     */
+    @Override
+    public int insertMessage(Message message)
+    {
+        return messageMapper.insertMessage(message);
+    }
+
+    /**
+     * 修改留言
+     *
+     * @param message 留言
+     * @return 结果
+     */
+    @Override
+    public int updateMessage(Message message)
+    {
+        return messageMapper.updateMessage(message);
+    }
+
+    /**
+     * 批量删除留言
+     *
+     * @param ids 需要删除的留言主键
+     * @return 结果
+     */
+    @Override
+    public int deleteMessageByIds(Long[] ids)
+    {
+        return messageMapper.deleteMessageByIds(ids);
+    }
+
+    /**
+     * 删除留言信息
+     *
+     * @param id 留言主键
+     * @return 结果
+     */
+    @Override
+    public int deleteMessageById(Long id)
+    {
+        return messageMapper.deleteMessageById(id);
+    }
+    /**
+     * 查询留言列表 当天的和用户的id
+     */
+    @Override
+    public Message listByDateAndUserId(Long userId, String date) {
+        return messageMapper.selectMessageByUserIdAndDate(userId,date);
+    }
+}

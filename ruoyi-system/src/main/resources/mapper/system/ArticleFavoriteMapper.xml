@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.ArticleFavoriteMapper">
+
+    <resultMap type="ArticleFavorite" id="ArticleFavoriteResult">
+        <result property="id"    column="id"    />
+        <result property="articleId"    column="article_id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="favoriteDate"    column="favorite_date"    />
+    </resultMap>
+
+    <sql id="selectArticleFavoriteVo">
+        select id, article_id, user_id, favorite_date from Article_Favorite
+    </sql>
+
+    <select id="selectArticleFavoriteList" parameterType="ArticleFavorite" resultMap="ArticleFavoriteResult">
+        <include refid="selectArticleFavoriteVo"/>
+        <where>
+            <if test="articleId != null "> and article_id = #{articleId}</if>
+            <if test="userId != null "> and user_id = #{userId}</if>
+            <if test="favoriteDate != null "> and favorite_date = #{favoriteDate}</if>
+        </where>
+    </select>
+
+    <select id="selectArticleFavoriteById" parameterType="Integer" resultMap="ArticleFavoriteResult">
+        <include refid="selectArticleFavoriteVo"/>
+        where id = #{id}
+    </select>
+    <select id="selectArticleLikeByArticleId" resultType="com.ruoyi.system.domain.ArticleFavorite">
+        <include refid="selectArticleFavoriteVo"/>
+        where article_id = #{articleId}
+    </select>
+    <select id="selectArticleFavoriteByArticleId" resultType="com.ruoyi.system.domain.ArticleFavorite">
+        <include refid="selectArticleFavoriteVo"/>
+        where article_id = #{articleId}
+    </select>
+    <select id="selectArticleIdList" resultType="java.lang.String">
+        select article_id from Article_Favorite where user_id = #{userId}
+    </select>
+
+
+    <insert id="insertArticleFavorite" parameterType="ArticleFavorite" useGeneratedKeys="true" keyProperty="id">
+        insert into Article_Favorite
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="articleId != null">article_id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="favoriteDate != null">favorite_date,</if>
+            <if test="isFavorite != null">is_favorite,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="articleId != null">#{articleId},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="favoriteDate != null">#{favoriteDate},</if>
+            <if test="isFavorite != null">#{isFavorite},</if>
+        </trim>
+    </insert>
+
+    <update id="updateArticleFavorite" parameterType="ArticleFavorite">
+        update Article_Favorite
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="articleId != null">article_id = #{articleId},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="favoriteDate != null">favorite_date = #{favoriteDate},</if>
+            <if test="isFavorite != null">is_favorite = #{isFavorite},</if>
+        </trim>
+        where id = #{id}
+    </update>
+    <update id="updateArticleLikeByArticleId">
+        update Article_Favorite
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="articleId != null">article_id = #{articleId},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="favoriteDate != null">favorite_date = #{favoriteDate},</if>
+            <if test="isFavorite != null">is_favorite = #{isFavorite},</if>
+        </trim>
+        where article_id = #{articleId}
+    </update>
+
+    <delete id="deleteArticleFavoriteById" parameterType="Integer">
+        delete from Article_Favorite where id = #{id}
+    </delete>
+
+    <delete id="deleteArticleFavoriteByIds" parameterType="String">
+        delete from Article_Favorite where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

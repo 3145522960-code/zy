@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.MedicinalMaterialMapper">
+
+    <resultMap type="MedicinalMaterial" id="MedicinalMaterialResult">
+        <result property="id"    column="id"    />
+        <result property="name"    column="name"    />
+        <result property="description"    column="description"    />
+        <result property="properties"    column="properties"    />
+
+    </resultMap>
+
+    <sql id="selectMedicinalMaterialVo">
+        select id, name, description, properties,`usage`,image_url from Medicinal_Material
+    </sql>
+
+    <select id="selectMedicinalMaterialList" parameterType="MedicinalMaterial" resultMap="MedicinalMaterialResult">
+        <include refid="selectMedicinalMaterialVo"/>
+        <where>
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="description != null  and description != ''"> and description = #{description}</if>
+            <if test="properties != null  and properties != ''"> and properties = #{properties}</if>
+            <if test="usage != null  and usage != ''"> and usage = #{usage}</if>
+            <if test="imageUrl != null  and image_url != ''"> and image_url = #{imageUrl}</if>
+        </where>
+    </select>
+
+    <select id="selectMedicinalMaterialById" parameterType="Integer" resultMap="MedicinalMaterialResult">
+        <include refid="selectMedicinalMaterialVo"/>
+        where id = #{id}
+    </select>
+    <select id="listMaterial" resultType="com.ruoyi.system.domain.MedicinalMaterial">
+        <include refid="selectMedicinalMaterialVo"/>
+    </select>
+    <select id="selectMaterialByName" resultType="com.ruoyi.system.domain.MedicinalMaterial">
+        <include refid="selectMedicinalMaterialVo"/>
+        where name=#{materialName}
+    </select>
+
+    <insert id="insertMedicinalMaterial" parameterType="MedicinalMaterial" useGeneratedKeys="true" keyProperty="id">
+        insert into Medicinal_Material
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="name != null and name != ''">name,</if>
+            <if test="description != null">description,</if>
+            <if test="properties != null">properties,</if>
+            <if test="usage != null">`usage`,</if>
+            <if test="image_url != null">image_url,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="name != null and name != ''">#{name},</if>
+            <if test="description != null">#{description},</if>
+            <if test="properties != null">#{properties},</if>
+            <if test="usage != null">#{usage},</if>
+            <if test="imageUrl != null">#{imageUrl},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMedicinalMaterial" parameterType="MedicinalMaterial">
+        update Medicinal_Material
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="properties != null">properties = #{properties},</if>
+            <if test="usage != null">`usage` = #{usage},</if>
+            <if test="imageUrl != null">image_url = #{imageUrl},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteMedicinalMaterialById" parameterType="Integer">
+        delete from Medicinal_Material where id = #{id}
+    </delete>
+
+    <delete id="deleteMedicinalMaterialByIds" parameterType="String">
+        delete from Medicinal_Material where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>
